@@ -1248,12 +1248,13 @@ const LivroOnline = (() => {
       const acc = (it.accept || []).map(x => normAns(x).replace(/\s/g, '')).filter(Boolean);
       if (!acc.length) return 0;
       if (acc.every(x => x.length === 1)) return 1;
-      const w = num(it.w, 0), hh = num(it.h, 0);
-      if (!w || !hh) return 0;
-      const n = Math.round(w / hh);
-      if (n < 2 || n > 12 || Math.abs(w / (n * hh) - 1) > 0.3) return 0;
-      return acc.some(x => x.length === n) ? n : 0;
+      // it.cells = the printed letter boxes [[x, w], …] (mm), measured on the page
+      // image (livros/_geradores/ix_cells.py). No cells = a plain line: no split.
+      const n = Array.isArray(it.cells) ? it.cells.length : 0;
+      return n > 1 && acc.some(x => x.length === n) ? n : 0;
     }
+    // Centre (mm) of letter box ci of a fill.
+    const cellX = (it, ci) => { const c = it.cells[ci]; return f2(num(c[0], 0) + num(c[1], 0) / 2); };
 
     function renderIx() {
       const layer = $('ix');
@@ -1284,7 +1285,12 @@ const LivroOnline = (() => {
             const word = typing ? liveVal : String(a.v || '');
             const cls = typing ? ' is-live' : a.ok ? ' is-ok' : ' is-bad';
             [...word].slice(0, cells).forEach((ch, ci) => {
-              h += `<text class="lo-ix-txt${cls}" x="${f2(x + (ci + 0.5) * w / cells)}" y="${ty}" font-size="${fs}" text-anchor="middle">${esc(ch)}</text>`;
+              h += `<text class="lo-ix-txt${cls}" x="${cellX(it, ci)}" y="${ty}" font-size="${fs}" text-anchor="middle">${esc(ch)}</text>`;
+            });
+          } else if (cells > 1 && key) {
+            const ans = (it.accept || []).find(x => normAns(x).replace(/\s/g, '').length === cells) || '';
+            [...normAns(ans).replace(/\s/g, '')].forEach((ch, ci) => {
+              h += `<text class="lo-ix-txt is-key" x="${cellX(it, ci)}" y="${ty}" font-size="${fs}" text-anchor="middle">${esc(ch)}</text>`;
             });
           } else if (a.v) h += `<text class="lo-ix-txt${a.ok ? ' is-ok' : ' is-bad'}" x="${tx}" y="${ty}" font-size="${fs}" text-anchor="middle">${esc(a.v)}</text>`;
           else if (key) h += `<text class="lo-ix-txt is-key" x="${tx}" y="${ty}" font-size="${fs}" text-anchor="middle">${esc((it.accept || [])[0] || '')}</text>`;
