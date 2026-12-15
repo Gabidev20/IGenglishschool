@@ -654,7 +654,116 @@
     T(70, 430, 1140, 'See you next time! 💛', 64, PZ.cheese, { b: true, al: 'center' }),
     T(70, 560, 1140, '🍕 👋 🧸', 80, '#ffffff', { al: 'center' })]));
 
+  // ---- Valentina · Treasure Hunt review (1 hour): 6 islands — ABC, numbers 1–20, school things + a/an,
+  //      verb to be, I like / I don't like / Do you like?, I have / I don't have / Do you have? + final treasure ----
+  const va = [];
+  const vaBg = { grad: ['#fef9e7', '#fde68a', 160] }, vaInk = '#134e4a', vaSoft = '#78716c';
+  const vaC = ['#0d9488', '#e11d48', '#2563eb', '#9333ea', '#ea580c', '#16a34a', '#ca8a04'];
+  const vaT = (x, y, w, t, fs, c, o) => T(x, y, w, t, fs, c || vaInk, { ff: 'inter', ...o });
+  const vaSlide = objs => ({ bg: vaBg, objects: [R(1080, -110, 330, 330, '#ffffff', { shape: 'ellipse', sw: 0, op: 0.45 }), R(-140, 560, 360, 260, '#7dd3fc', { shape: 'ellipse', sw: 0, op: 0.35 }),
+    vaT(1160, 640, 80, '🧭', 40, vaInk, { al: 'center' }), ...objs] });
+  const vaIsle = (n, t) => { const c = vaC[n - 1]; return [R(70, 34, 420, 48, c, { sw: 0 }), vaT(70, 42, 420, '🏝️ ISLAND ' + n + ' · ' + t, 22, '#ffffff', { b: true, al: 'center' }), R(990, 34, 240, 48, '#ffffff', { stroke: c, sw: 3 }), vaT(990, 42, 240, '💎 win a gem!', 22, c, { b: true, al: 'center' })]; };
+  const vaTitle = t => vaT(70, 96, 1140, t, 50, vaInk, { b: true });
+  const vaCard = (x, y, w, h, c) => R(x, y, w, h, '#ffffff', { stroke: c, sw: 5 });
+  const vaNum = (x, y, k, c) => [R(x, y, 46, 46, c, { shape: 'ellipse', sw: 0 }), vaT(x, y + 7, 46, String(k), 24, '#ffffff', { b: true, al: 'center' })];
+  const vaChip = (x, y, t, c, w) => [R(x, y, w || 150, 58, c, { sw: 0 }), vaT(x, y + 10, w || 150, t, 30, '#ffffff', { b: true, al: 'center' })];
+  // 6 numbered cards (3 x 2) with big text
+  const vaSix = (items, c, fs) => items.flatMap((t, i) => { const x = 70 + (i % 3) * 390, y = 185 + Math.floor(i / 3) * 215;
+    return [vaCard(x, y, 360, 190, c), ...vaNum(x + 14, y + 14, i + 1, c), vaT(x + 10, y + 60, 340, t, fs || 44, vaInk, { b: true, al: 'center' })]; });
+  // fill-in rows (2 columns)
+  const vaRows = (rows, c, y0) => rows.flatMap(([e, t], i) => { const x = 70 + (i % 2) * 585, y = (y0 || 270) + Math.floor(i / 2) * 105;
+    return [vaCard(x, y, 555, 88, c), ...vaNum(x + 14, y + 21, i + 1, c), vaT(x + 70, y + 18, 70, e, 38, vaInk), vaT(x + 145, y + 22, 400, t, 30, vaInk, { b: true })]; });
+  const vaEraser = (cx, cy) => [R(cx - 45, cy - 22, 55, 44, '#f9a8d4', { shape: 'rect', sw: 0 }), R(cx + 10, cy - 22, 35, 44, '#60a5fa', { shape: 'rect', sw: 0 })];
+
+  va.push(vaSlide([vaT(70, 44, 880, 'LAST CLASS · BIG REVIEW', 22, '#e11d48', { b: true }),
+    vaT(70, 120, 1140, 'VALENTINA’S', 70, '#e11d48', { b: true }), vaT(70, 200, 1140, 'TREASURE HUNT 🗺️', 96, vaInk, { b: true }),
+    vaT(70, 360, 1140, '🏝️  🔤  🔢  ✏️  💎', 90), vaT(70, 540, 1140, 'Visit 6 islands, win 6 gems, find the treasure! 🏆', 38, '#0d9488', { b: true })]));
+  va.push(vaSlide([vaT(70, 44, 880, 'THE MAP', 22, '#e11d48', { b: true }), vaTitle('Your treasure map 🗺️'),
+    ...[['🔤', 'ABC'], ['🔢', 'Numbers 1–20'], ['✏️', 'School things + a / an'], ['🙋', 'Verb to be'], ['👍', 'I like / Do you like?'], ['🎒', 'I have / Do you have?']].flatMap(([e, t], i) => { const x = 70 + (i % 3) * 390, y = 185 + Math.floor(i / 3) * 200;
+      return [vaCard(x, y, 360, 175, vaC[i]), ...vaNum(x + 14, y + 14, i + 1, vaC[i]), vaT(x, y + 25, 360, e, 60, vaInk, { al: 'center' }), vaT(x + 10, y + 115, 340, t, 26, vaC[i], { b: true, al: 'center' })]; }),
+    R(70, 590, 1140, 60, '#ca8a04', { sw: 0 }), vaT(70, 600, 1140, '🏆 Island 7 = THE TREASURE! Get all the gems first! 💎💎💎💎💎💎', 28, '#ffffff', { b: true, al: 'center' })]));
+
+  // island 1 — ABC
+  va.push(vaSlide([...vaIsle(1, 'ABC'), vaTitle('The alphabet 🔤'),
+    ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').flatMap((l, i) => { const x = 70 + (i % 9) * 127, y = 180 + Math.floor(i / 9) * 130, c = 'AEIOU'.includes(l) ? '#e11d48' : '#0d9488';
+      return [R(x, y, 112, 112, '#ffffff', { stroke: c, sw: 4 }), vaT(x, y + 18, 112, l + l.toLowerCase(), 48, vaInk, { b: true, al: 'center' })]; }),
+    vaT(70, 590, 1140, 'Say it! Sing it! 🎵   Red letters = vowels', 28, '#e11d48', { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(1, 'ABC'), vaTitle('What’s missing? 🕵️'), ...vaSix(['A  B  _  D', 'G  _  I  J', 'M  N  _  P', 'R  _  T  U', 'W  X  _  Z', '_  F  G  H'], vaC[0], 50)]));
+  va.push(vaSlide([...vaIsle(1, 'ABC'), vaTitle('Spell it! 🗣️'),
+    ...[['📕', 'book'], ['🖊️', 'pen'], ['🐱', 'cat'], ['🔴', 'red'], ['6️⃣', 'six'], ['👧', 'your name!']].flatMap(([e, w], i) => { const x = 70 + (i % 3) * 390, y = 185 + Math.floor(i / 3) * 215;
+      return [vaCard(x, y, 360, 190, vaC[0]), ...vaNum(x + 14, y + 14, i + 1, vaC[0]), vaT(x, y + 20, 360, e, 80, vaInk, { al: 'center' }), vaT(x, y + 128, 360, w, 32, vaC[0], { b: true, al: 'center' })]; }),
+    vaT(70, 630, 1140, '“B – O – O – K”', 28, vaSoft, { b: true, al: 'center' })]));
+
+  // island 2 — numbers
+  const vaW = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  va.push(vaSlide([...vaIsle(2, 'Numbers'), vaTitle('Numbers 1–20 🔢'),
+    ...vaW.flatMap((w, i) => { const x = 70 + (i % 5) * 230, y = 180 + Math.floor(i / 5) * 110;
+      return [R(x, y, 215, 95, '#ffffff', { stroke: i < 10 ? vaC[1] : vaC[0], sw: 4 }), vaT(x, y + 6, 215, String(i + 1), 40, vaInk, { b: true, al: 'center' }), vaT(x, y + 56, 215, w, 22, vaInk, { b: true, al: 'center' })]; }),
+    vaT(70, 630, 1140, 'Challenge: count 20 → 1! 🚀', 28, vaC[1], { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(2, 'Numbers'), vaTitle('Word or number? 🔁'), ...vaSix(['fourteen = ?', 'eleven = ?', 'twenty = ?', '13 = ?', '18 = ?', '15 = ?'], vaC[1], 44),
+    vaT(70, 630, 1140, 'Write the number or say the word!', 28, vaSoft, { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(2, 'Numbers'), vaTitle('Quick math! ⚡'), ...vaSix(['7 + 5 = ?', '10 + 9 = ?', '20 − 4 = ?', '6 + 7 = ?', '18 − 7 = ?', '9 + 9 = ?'], vaC[1], 48),
+    vaT(70, 630, 1140, '“Seven plus five is twelve!”', 28, vaSoft, { b: true, al: 'center' })]));
+
+  // island 3 — school things + a/an
+  va.push(vaSlide([...vaIsle(3, 'School things'), vaTitle('In my backpack 🎒'),
+    ...[['✏️', 'a pencil'], ['🖊️', 'a pen'], ['📕', 'a book'], ['📏', 'a ruler'], ['📓', 'a notebook'], [vaEraser, 'an eraser'], ['✂️', 'scissors'], ['🖍️', 'a crayon'], ['🍎', 'an apple'], ['🎒', 'a backpack']].flatMap(([e, w], i) => { const x = 70 + (i % 5) * 230, y = 185 + Math.floor(i / 5) * 220;
+      return [vaCard(x, y, 210, 200, vaC[2]), ...(typeof e === 'function' ? e(x + 105, y + 75) : [vaT(x, y + 20, 210, e, 72, vaInk, { al: 'center' })]), vaT(x, y + 145, 210, w, 28, vaC[2], { b: true, al: 'center' })]; })]));
+  va.push(vaSlide([...vaIsle(3, 'A or AN?'), vaTitle('A or AN? 🤔'),
+    vaCard(70, 185, 555, 360, vaC[2]), vaT(70, 205, 555, 'A', 100, vaC[2], { b: true, al: 'center' }), vaT(70, 345, 555, 'a pen · a book · a ruler', 30, vaInk, { b: true, al: 'center' }), vaT(70, 410, 555, 'b, c, d, p, r…', 26, vaSoft, { al: 'center' }),
+    vaCard(655, 185, 555, 360, vaC[1]), vaT(655, 205, 555, 'AN', 100, vaC[1], { b: true, al: 'center' }), vaT(655, 345, 555, 'an eraser · an apple', 30, vaInk, { b: true, al: 'center' }), vaT(655, 410, 555, 'A  E  I  O  U', 30, vaC[1], { b: true, al: 'center' }),
+    vaT(70, 580, 1140, 'AN comes before the vowels: A, E, I, O, U 💡', 30, vaC[2], { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(3, 'A or AN?'), vaTitle('A or AN? Quick! ⚡'),
+    ...[['🍊', '___ orange'], ['📏', '___ ruler'], ['🐘', '___ elephant'], ['📓', '___ notebook'], ['☂️', '___ umbrella'], ['🖊️', '___ pen'], ['🦉', '___ owl'], ['🍦', '___ ice cream']].flatMap(([e, t], i) => { const x = 70 + (i % 4) * 290, y = 185 + Math.floor(i / 4) * 215;
+      return [vaCard(x, y, 270, 190, vaC[2]), ...vaNum(x + 12, y + 12, i + 1, vaC[2]), vaT(x, y + 22, 270, e, 64, vaInk, { al: 'center' }), vaT(x, y + 128, 270, t, 28, vaInk, { b: true, al: 'center' })]; })]));
+  va.push(vaSlide([vaT(70, 44, 880, 'BRAIN BREAK', 22, '#e11d48', { b: true }), vaT(70, 170, 1140, 'Pirate break! 🏴‍☠️', 96, vaInk, { b: true }),
+    vaT(70, 330, 1140, 'Stand up! Jump 3 times! Touch your nose! 👃', 44, '#e11d48', { b: true }), vaT(70, 450, 1140, 'Count your gems in English: one, two, three… 💎', 36, '#0d9488', { b: true }),
+    vaT(70, 570, 1140, 'Drink some water. Next island! 💧', 32, vaSoft)]));
+
+  // island 4 — verb to be
+  va.push(vaSlide([...vaIsle(4, 'Verb to be'), vaTitle('I am · you are · he is… 🙋'),
+    ...[['🙋', 'I', 'am', '#2563eb'], ['👉', 'You', 'are', '#ea580c'], ['👦', 'He', 'is', '#16a34a'], ['👧', 'She', 'is', '#16a34a'], ['🐶', 'It', 'is', '#16a34a'], ['👫', 'We', 'are', '#ea580c'], ['👨‍👩‍👧', 'They', 'are', '#ea580c']].flatMap(([e, p, v, c], i) => { const x = 70 + (i % 4) * 290, y = 180 + Math.floor(i / 4) * 215;
+      return [vaCard(x, y, 270, 195, c), vaT(x + 15, y + 30, 100, e, 64, vaInk, { al: 'center' }), vaT(x + 120, y + 30, 140, p, 44, vaInk, { b: true, al: 'center' }), ...vaChip(x + 60, y + 118, v, c)]; }),
+    vaCard(940, 395, 270, 195, vaC[3]), vaT(950, 430, 250, 'am · is · are', 30, vaC[3], { b: true, al: 'center' }), vaT(950, 490, 250, '💡 Look at the colors!', 22, vaSoft, { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(4, 'Verb to be'), vaTitle('Complete: am, is or are? ✏️'),
+    ...vaChip(70, 180, 'am', '#2563eb', 120), ...vaChip(205, 180, 'is', '#16a34a', 120), ...vaChip(340, 180, 'are', '#ea580c', 120),
+    ...vaRows([['🙋', 'I ___ Valentina.'], ['👧', 'She ___ my friend.'], ['👉', 'You ___ my teacher.'], ['🐶', 'It ___ a dog.'], ['👫', 'We ___ happy.'], ['👦', 'He ___ ten years old.'], ['👨‍👩‍👧', 'They ___ my family.'], ['🙋', 'I ___ a student.']], vaC[3], 260)]));
+
+  // island 5 — like
+  va.push(vaSlide([...vaIsle(5, 'I like'), vaTitle('I like… / I don’t like… 👍👎'),
+    vaCard(70, 185, 555, 220, '#16a34a'), vaT(70, 200, 555, '👍', 70, vaInk, { al: 'center' }), vaT(70, 300, 555, 'I like pizza. 🍕', 40, '#16a34a', { b: true, al: 'center' }),
+    vaCard(655, 185, 555, 220, '#e11d48'), vaT(655, 200, 555, '👎', 70, vaInk, { al: 'center' }), vaT(655, 300, 555, 'I don’t like broccoli. 🥦', 36, '#e11d48', { b: true, al: 'center' }),
+    vaCard(70, 430, 1140, 180, vaC[4]), vaT(70, 450, 1140, '❓ Do you like cats? 🐱', 44, vaC[4], { b: true, al: 'center' }), vaT(70, 530, 1140, '👍 Yes, I do.      👎 No, I don’t.', 40, vaInk, { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(5, 'I like'), vaTitle('What about YOU? 🤔'),
+    ...[['🍕', 'pizza'], ['🐍', 'snakes'], ['⚽', 'soccer'], ['🍫', 'chocolate'], ['🧹', 'cleaning'], ['🎵', 'music'], ['🥦', 'broccoli'], ['🐶', 'dogs']].flatMap(([e, w], i) => { const x = 70 + (i % 4) * 290, y = 185 + Math.floor(i / 4) * 205;
+      return [vaCard(x, y, 270, 185, vaC[4]), vaT(x, y + 15, 270, e, 70, vaInk, { al: 'center' }), vaT(x, y + 120, 270, w + ' 👍 👎', 28, vaC[4], { b: true, al: 'center' })]; }),
+    vaT(70, 610, 1140, 'Say: “I like… / I don’t like…”  Then ask me: “Do you like…?”', 28, vaInk, { b: true, al: 'center' })]));
+
+  // island 6 — have
+  va.push(vaSlide([...vaIsle(6, 'I have'), vaTitle('I have… / I don’t have… 🎒'),
+    vaCard(70, 185, 555, 220, '#16a34a'), vaT(70, 200, 555, '✅', 70, vaInk, { al: 'center' }), vaT(70, 300, 555, 'I have a pencil. ✏️', 40, '#16a34a', { b: true, al: 'center' }),
+    vaCard(655, 185, 555, 220, '#e11d48'), vaT(655, 200, 555, '❌', 70, vaInk, { al: 'center' }), vaT(655, 300, 555, 'I don’t have a dog. 🐶', 38, '#e11d48', { b: true, al: 'center' }),
+    vaCard(70, 430, 1140, 180, vaC[5]), vaT(70, 450, 1140, '❓ Do you have an eraser?', 44, vaC[5], { b: true, al: 'center' }), vaT(70, 530, 1140, '✅ Yes, I do.      ❌ No, I don’t.', 40, vaInk, { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(6, 'I have'), vaTitle('Lily’s backpack 🎒 What does she have?'),
+    ...[['✏️', 'pencil', true], ['📏', 'ruler', true], ['✂️', 'scissors', false], ['📕', 'book', true], ['🖍️', 'crayons', false], ['🍎', 'apple', true]].flatMap(([e, w, ok], i) => { const x = 70 + (i % 3) * 390, y = 185 + Math.floor(i / 3) * 205;
+      return [vaCard(x, y, 360, 185, ok ? '#16a34a' : '#e11d48'), vaT(x + 20, y + 35, 140, e, 80, vaInk, { al: 'center' }), vaT(x + 170, y + 40, 170, ok ? '✅' : '❌', 60, vaInk, { al: 'center' }), vaT(x, y + 132, 360, w, 28, vaInk, { b: true, al: 'center' })]; }),
+    vaT(70, 610, 1140, 'Pretend you are Lily: “I have a pencil. I don’t have scissors.”', 28, vaC[5], { b: true, al: 'center' })]));
+  va.push(vaSlide([...vaIsle(6, 'Interview'), vaTitle('Interview time! 🎤'),
+    ...vaRows([['🐶', 'Do you have a pet?'], ['🍦', 'Do you like ice cream?'], ['📱', 'Do you have a phone?'], ['📚', 'Do you like books?'], ['👫', 'Do you have a sister?'], ['🎮', 'Do you like video games?']], vaC[5], 190),
+    vaT(70, 520, 1140, '✅ Yes, I do.   ❌ No, I don’t.', 34, vaInk, { b: true, al: 'center' }), vaT(70, 580, 1140, 'Now YOU interview ME! 🔄', 30, vaC[5], { b: true, al: 'center' })]));
+
+  // treasure
+  va.push(vaSlide([R(70, 34, 420, 48, '#ca8a04', { sw: 0 }), vaT(70, 42, 420, '🏆 ISLAND 7 · THE TREASURE', 22, '#ffffff', { b: true, al: 'center' }), vaTitle('Open the treasure chest! 🗝️'),
+    ...vaRows([['🔤', 'Spell the word TEACHER.'], ['🔢', 'What’s 12 + 8?'], ['🍊', 'A or AN: ___ orange?'], ['👧', 'She ___ happy. (am/is/are)'], ['👍', 'Do you like pizza?'], ['🎒', 'Do you have a ruler?'], ['🙋', 'Say 2 things you like.'], ['❌', 'Say 1 thing you don’t have.']], '#ca8a04', 190)]));
+  va.push(vaSlide([vaT(70, 44, 880, 'ANSWERS (TEACHER)', 22, vaSoft, { b: true }), vaTitle('✅ Answers'),
+    vaT(70, 180, 1140, 'Missing letters:  C · H · O · S · Y · E\nWord or number:  14 · 11 · 20 · thirteen · eighteen · fifteen\nQuick math:  12 · 19 · 16 · 13 · 11 · 18\nA or AN:  an orange · a ruler · an elephant · a notebook · an umbrella · a pen · an owl · an ice cream\nTo be:  am · is · are · is · are · is · are · am\nTreasure:  T-E-A-C-H-E-R · 20 · an orange · is · Yes, I do / No, I don’t', 26, vaInk, { lh: 1.65 })]));
+  va.push(vaSlide([R(170, 90, 940, 540, '#ffffff', { stroke: '#ca8a04', sw: 8 }), vaT(170, 110, 940, '💎🏆💎', 110, vaInk, { al: 'center' }),
+    vaT(170, 270, 940, 'TREASURE HUNTER', 56, '#ca8a04', { b: true, al: 'center' }), vaT(170, 355, 940, 'Valentina', 72, vaInk, { b: true, al: 'center' }),
+    vaT(170, 470, 940, '🔤 ABC · 🔢 1–20 · ✏️ a/an · 🙋 to be · 👍 like · 🎒 have', 26, '#0d9488', { b: true, al: 'center' }),
+    vaT(170, 545, 940, 'Happy vacation! See you soon! 🌴', 32, '#e11d48', { b: true, al: 'center' })]));
+
   window.SLIDES_MODELOS = [
+    { id: 'treasure-valentina', title: 'Valentina · Treasure Hunt review: ABC, 1–20, a/an, to be, like, have (1h)', slides: va },
     { id: 'pizza-workshop', title: 'Pizza Workshop — como vai ser nossa aula (Letícia, Théo, Jasmine, Ravi)', slides: pz },
     { id: 'shopping-city-alicia', title: 'Test prep: Shopping + Walking Home — Alicia · 1 h', slides: al },
     { id: 'av2-review-ana', title: 'AV2 Review: Weather + Past Continuous — Ana Clara', slides: av },
