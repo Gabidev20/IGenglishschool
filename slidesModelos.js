@@ -762,7 +762,76 @@
     vaT(170, 470, 940, '🔤 ABC · 🔢 1–20 · ✏️ a/an · 🙋 to be · 👍 like · 🎒 have', 26, '#0d9488', { b: true, al: 'center' }),
     vaT(170, 545, 940, 'Happy vacation! See you soon! 🌴', 32, '#e11d48', { b: true, al: 'center' })]));
 
+  // ---- I am / You are / He is / She is for two girls (30 min each, individual classes):
+  //      glJas = Jasmine (makeup, clothes, drawing in her notebook).
+  //      Same color code in both: am = blue, are = orange, is = green. ----
+  const glTh = { jas: { bg: { grad: ['#fdf2f8', '#f3e8ff', 135] }, c: '#db2777', c2: '#9333ea', ink: '#4a044e', deco: '💖' },
+    let: { bg: { grad: ['#f0fdfa', '#fef9c3', 135] }, c: '#0d9488', c2: '#d97706', ink: '#134e4a', deco: '✂️' } };
+  const glAm = '#2563eb', glAre = '#ea580c', glIs = '#16a34a';
+  const glT = (x, y, w, t, fs, c, o) => T(x, y, w, t, fs, c || '#1f1f1f', { ff: 'inter', ...o });
+  const glSlide = (th, objs) => ({ bg: glTh[th].bg, objects: [R(1060, -130, 380, 380, '#ffffff', { shape: 'ellipse', sw: 0, op: 0.5 }), R(-130, 540, 340, 340, '#ffffff', { shape: 'ellipse', sw: 0, op: 0.45 }),
+    glT(1160, 640, 80, glTh[th].deco, 40, '#000000', { al: 'center' }), ...objs] });
+  const glHead = (th, tag, title) => [glT(70, 44, 880, tag.toUpperCase(), 22, glTh[th].c, { b: true }), glT(70, 86, 1140, title, 52, glTh[th].ink, { b: true })];
+  const glCard = (x, y, w, h, c) => R(x, y, w, h, '#ffffff', { stroke: c, sw: 5 });
+  const glNum = (x, y, k, c) => [R(x, y, 46, 46, c, { shape: 'ellipse', sw: 0 }), glT(x, y + 7, 46, String(k), 24, '#ffffff', { b: true, al: 'center' })];
+  const glChip = (x, y, t, c, w) => [R(x, y, w || 130, 60, c, { sw: 0 }), glT(x, y + 10, w || 130, t, 32, '#ffffff', { b: true, al: 'center' })];
+  const glGrid = (th, items, cols, w, h, efs, lfs) => items.flatMap(([e, l], i) => { const x = 70 + (i % cols) * (w + 20), y = 185 + Math.floor(i / cols) * (h + 25), c = i % 2 ? glTh[th].c2 : glTh[th].c;
+    return [glCard(x, y, w, h, c), ...(typeof e === 'function' ? e(x + w / 2, y + h * 0.36) : [glT(x, y + 15, w, e, efs, '#000000', { al: 'center' })]), glT(x, y + h - lfs * 1.8, w, l, lfs, c, { b: true, al: 'center' })]; });
+  const glSkirt = (cx, cy) => [R(cx - 28, cy - 36, 56, 14, '#be185d', { shape: 'rect', sw: 0 }), R(cx - 48, cy - 24, 96, 66, '#f472b6', { shape: 'triangle', sw: 0 })];
+  // the 4 people slide: [emoji, pronoun, verb, verbColor, sentence]
+  const glPeople = (th, list) => list.flatMap(([e, p, v, vc, s], i) => { const x = 70 + i * 290;
+    return [glCard(x, 185, 270, 410, vc), glT(x, 200, 270, e, 96, '#000000', { al: 'center' }), glT(x, 345, 270, p, 46, glTh[th].ink, { b: true, al: 'center' }), ...glChip(x + 70, 410, v, vc),
+      glT(x + 12, 490, 246, s, 24, glTh[th].ink, { b: true, al: 'center' })]; });
+  const glRead = (th, list) => list.flatMap(([e, t, c], i) => { const y = 185 + i * 112;
+    return [glCard(70, y, 1140, 95, c), glT(95, y + 18, 180, e, 50, '#000000'), glT(300, y + 22, 880, t, 42, glTh[th].ink, { b: true })]; });
+  const glEx = (th, rows, c) => rows.flatMap(([e, t], i) => { const x = 70 + (i % 2) * 585, y = 270 + Math.floor(i / 2) * 120;
+    return [glCard(x, y, 555, 100, c), ...glNum(x + 16, y + 27, i + 1, c), glT(x + 75, y + 24, 130, e, 38, '#000000'), glT(x + 210, y + 28, 335, t, 30, glTh[th].ink, { b: true })]; });
+  const glEx1 = (th, rows) => glSlide(th, [...glHead(th, 'Exercise 1', 'Complete: am, is or are? ✏️'),
+    ...glChip(70, 180, 'am', glAm), ...glChip(220, 180, 'is', glIs), ...glChip(370, 180, 'are', glAre), ...glEx(th, rows, glTh[th].c)]);
+  const glEx2 = (th, rows) => glSlide(th, [...glHead(th, 'Exercise 2', 'Complete: I, you, he or she? ✏️'),
+    ...glChip(70, 180, 'I', glAm), ...glChip(220, 180, 'you', glAre), ...glChip(370, 180, 'he', glIs), ...glChip(520, 180, 'she', glIs), ...glEx(th, rows, glTh[th].c2)]);
+  const glPick = (th, icon, title) => glSlide(th, [...glHead(th, 'Game', title),
+    ...[1, 2, 3, 4, 5, 6].flatMap(k => { const x = 70 + ((k - 1) % 3) * 390, y = 185 + Math.floor((k - 1) / 3) * 225, c = k % 2 ? glTh[th].c : glTh[th].c2;
+      return [glCard(x, y, 360, 200, c), glT(x, y + 15, 360, icon, 90, '#000000', { al: 'center' }), ...glNum(x + 157, y + 140, k, c)]; })]);
+  const glSay = (th, title, rows) => glSlide(th, [...glHead(th, 'Game', title),
+    ...rows.flatMap(([e, t], i) => { const x = 70 + (i % 2) * 585, y = 185 + Math.floor(i / 2) * 140, c = i % 2 ? glTh[th].c2 : glTh[th].c;
+      return [glCard(x, y, 555, 120, c), ...glNum(x + 16, y + 37, i + 1, c), glT(x + 72, y + 32, 160, e, 40, '#000000'), glT(x + 235, y + 38, 315, t, 30, glTh[th].ink, { b: true })]; })]);
+  const glAnswers = (th, txt) => glSlide(th, [...glHead(th, 'Answers (teacher)', '✅ Answers'), glT(70, 190, 1140, txt, 30, glTh[th].ink, { lh: 1.65 })]);
+  const glEnd = (th, emo, award, name) => glSlide(th, [R(170, 90, 940, 540, '#ffffff', { stroke: glTh[th].c, sw: 8 }), glT(170, 110, 940, emo, 110, '#000000', { al: 'center' }),
+    glT(170, 270, 940, award, 56, glTh[th].c, { b: true, al: 'center' }), glT(170, 355, 940, name, 70, glTh[th].ink, { b: true, al: 'center' }),
+    ...glChip(275, 470, 'I am', glAm, 170), ...glChip(465, 470, 'You are', glAre, 170), ...glChip(655, 470, 'He is', glIs, 170), ...glChip(845, 470, 'She is', glIs, 170),
+    glT(170, 560, 940, 'Great job! See you next class! 💖', 30, glTh[th].ink, { b: true, al: 'center' })]);
+
+  // ===== JASMINE — Style Studio (makeup + clothes + drawing) =====
+  const glJas = [];
+  glJas.push(glSlide('jas', [glT(70, 44, 880, 'JASMINE’S STYLE STUDIO', 22, '#db2777', { b: true }),
+    glT(70, 130, 1140, 'STYLE STUDIO 💄', 104, '#4a044e', { b: true }), glT(70, 290, 1140, '👗  💅  👠  👜  ✏️', 96),
+    glT(70, 470, 1140, 'Welcome, Jasmine! Today you are a fashion designer! ✨', 40, '#9333ea', { b: true })]));
+  glJas.push(glSlide('jas', [...glHead('jas', 'Style words', 'In the studio 👗'),
+    ...glGrid('jas', [['👗', 'dress'], [glSkirt, 'skirt'], ['👠', 'shoes'], ['👜', 'bag'], ['💄', 'lipstick'], ['💅', 'nail polish'], ['👒', 'hat'], ['✏️', 'sketch']], 4, 270, 200, 80, 30)]));
+  glJas.push(glSlide('jas', [...glHead('jas', 'Meet the team', 'I am · You are · He is · She is'),
+    ...glPeople('jas', [['🙋‍♀️', 'I', 'am', glAm, 'I am a designer.'], ['👉', 'You', 'are', glAre, 'You are my friend.'], ['📸', 'He', 'is', glIs, 'Leo. He is a photographer.'], ['💃', 'She', 'is', glIs, 'Mia. She is a model.']])]));
+  glJas.push(glSlide('jas', [...glHead('jas', 'How do they feel?', 'Happy, cool, ready… ✨'),
+    ...glGrid('jas', [['😊', 'happy'], ['😎', 'cool'], ['✅', 'ready'], ['🤩', 'excited'], ['😴', 'tired'], ['😬', 'nervous']], 3, 360, 205, 84, 34)]));
+  glJas.push(glSlide('jas', [...glHead('jas', 'Let’s read', 'Before the fashion show 📖'),
+    ...glRead('jas', [['🙋‍♀️🤩', 'I am excited!', glAm], ['👉😊', 'You are happy.', glAre], ['📸😎', 'He is cool.', glIs], ['💃😬', 'She is nervous.', glIs]])]));
+  glJas.push(glEx1('jas', [['🙋‍♀️', 'I ___ a designer.'], ['💃', 'Mia ___ a model.'], ['👉', 'You ___ my friend.'], ['📸', 'Leo ___ cool.'], ['💃✅', 'She ___ ready.'], ['📸🤩', 'He ___ excited.']]));
+  glJas.push(glEx2('jas', [['🙋‍♀️', '___ am Jasmine.'], ['💃', '___ is a model.'], ['👉', '___ are my teacher.'], ['📸', '___ is a photographer.'], ['🙋‍♀️😊', '___ am happy.'], ['💃😬', '___ is nervous.']]));
+  glJas.push(glPick('jas', '💅', 'Pick a nail polish! 💅'));
+  glJas.push(glSay('jas', 'Say the sentence! 💬', [['💃😊', 'Mia ___ happy.'], ['🙋‍♀️', '___ am a designer.'], ['📸😴', 'Leo ___ tired.'], ['👉😎', 'You ___ cool.'], ['📸', '___ is a photographer.'], ['💃✅', '___ is ready.']]));
+  glJas.push(glSlide('jas', [...glHead('jas', 'Draw in your notebook', 'Design a look for Mia! ✏️'),
+    glCard(70, 190, 520, 420, '#db2777'), glT(70, 300, 520, '📓 ✏️ 👗', 90, '#000000', { al: 'center' }), glT(70, 470, 520, 'Use your markers! 🖍️', 30, '#9333ea', { b: true, al: 'center' }),
+    ...[['She is Mia.', ''], ['She is a ______.', 'model · designer'], ['She is ______.', 'happy · cool · ready · excited']].flatMap(([t, h], i) => { const y = 190 + i * 140;
+      return [glCard(620, y, 590, 120, i % 2 ? '#9333ea' : '#db2777'), glT(645, y + (h ? 20 : 38), 550, t, 34, '#4a044e', { b: true }), ...(h ? [glT(645, y + 72, 550, h, 24, '#6b7280', { b: true })] : [])]; })]));
+  glJas.push(glSlide('jas', [...glHead('jas', 'Talk about you', 'All about me ✨'),
+    ...[['🙋‍♀️', 'I am Jasmine.'], ['🎂', 'I am ___ years old.'], ['😊', 'I am ______ today.'], ['👭', 'My best friend is ___. She is ______.']].flatMap(([e, t], i) => { const y = 185 + i * 110;
+      return [glCard(70, y, 1140, 92, i % 2 ? '#9333ea' : '#db2777'), glT(95, y + 18, 70, e, 44, '#000000'), glT(180, y + 24, 1000, t, 36, '#4a044e', { b: true })]; }),
+    glT(70, 640, 1140, 'Now ask me: “Are you happy?” 😄', 28, '#9333ea', { b: true, al: 'center' })]));
+  glJas.push(glAnswers('jas', 'Exercise 1:  1 am · 2 is · 3 are · 4 is · 5 is · 6 is\nExercise 2:  1 I · 2 She · 3 You · 4 He · 5 I · 6 She\nNail polish game:  1 is · 2 I · 3 is · 4 are · 5 He · 6 She'));
+  glJas.push(glEnd('jas', '👑', 'TOP DESIGNER', 'Jasmine'));
+
   window.SLIDES_MODELOS = [
+    { id: 'to-be-jasmine', title: 'Jasmine · Style Studio: I am / You are / He is / She is (makeup + clothes)', slides: glJas },
     { id: 'treasure-valentina', title: 'Valentina · Treasure Hunt review: ABC, 1–20, a/an, to be, like, have (1h)', slides: va },
     { id: 'pizza-workshop', title: 'Pizza Workshop — como vai ser nossa aula (Letícia, Théo, Jasmine, Ravi)', slides: pz },
     { id: 'shopping-city-alicia', title: 'Test prep: Shopping + Walking Home — Alicia · 1 h', slides: al },
